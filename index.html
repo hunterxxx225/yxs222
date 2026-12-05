@@ -397,12 +397,11 @@
   .sw-btn.active{background:#fff;color:#0b0b0c;border-color:#fff}
   .views-wrap.server .sw-btn.sb-server{background:#eaeaea;color:#000;border-color:#eaeaea}
   .views-wrap.server .sw-btn.sb-clan{background:transparent;color:#cfcfcf}
-  .view.admin-view{display:none;background:#0a0a0b;color:#f0f0f0;min-height:100vh;padding-top:60px;    --red:#e6e6e6;--red-bright:#ffffff;--red-dark:#999;--ember:#cccccc;--glow:rgba(255,255,255,.25);
-    --panel:#151516;--bg2:#0f0f10;--line:#3a3a3a;--text:#f5f5f5;--muted:#9a9a9a}
+  .view.admin-view{display:none;background:var(--bg);color:var(--text);min-height:100vh;padding-top:60px}
   .views-wrap.admin .view.admin-view{display:block}
   .views-wrap.admin .view.clan-view,.views-wrap.admin .view.server-view{display:none}
   /* players view */
-  .view.players-view{display:none;background:#0a0a0b;color:#f0f0f0;min-height:100vh;padding-top:60px}
+  .view.players-view{display:none;background:var(--bg);color:var(--text);min-height:100vh;padding-top:60px}
   .views-wrap.players .view.players-view{display:block}
   .views-wrap.players .view.clan-view,.views-wrap.players .view.server-view,.views-wrap.players .view.admin-view{display:none}
   .views-wrap.players .sw-btn.sb-players,.views-wrap.server .sw-btn.sb-players{background:#eaeaea;color:#000;border-color:#eaeaea}
@@ -475,55 +474,52 @@
   .view.server-view h3 em,.view.server-view .kicker{background:linear-gradient(90deg,var(--red-bright),var(--ember));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   .sw-badge{display:inline-flex;align-items:center;gap:8px;color:#8a8a8a;font-size:.85rem;letter-spacing:.06em}
 
-  /* --- Server view: full black & white --- */
-  .view.server-view{--red:#e6e6e6;--red-bright:#ffffff;--red-dark:#999;--ember:#cccccc;--glow:rgba(255,255,255,.25);
-    --panel:#151516;--bg2:#0f0f10;--line:#3a3a3a;--text:#f5f5f5;--muted:#9a9a9a;}
   .view.server-view{background:#0a0a0b;color:#f0f0f0}
-  .view.server-view .sec-kicker{color:#cccccc}
-  .view.server-view h2,.view.server-view h3{color:#ffffff}
-  .view.server-view .s-card{background:#151516;border-color:rgba(255,255,255,.1)}
-  .view.server-view .s-card .s-val{color:#ffffff}
-  .view.server-view .s-card .s-label{color:#9a9a9a}
-  .view.server-view .server-rules{background:#151516;border-color:rgba(255,255,255,.1);border-radius:16px}
-  .view.server-view .server-rules .r-num{color:#ccc}
-  .view.server-view .server-rules li{color:#cccccc}
-  .view.server-view .server-rules h3{color:#fff}
-  .view.server-view .s-news-item{background:#151516;border-left-color:#cccccc;border-color:rgba(255,255,255,.1)}
-  .view.server-view .server-news-head span{color:#9a9a9a}
+  .view.server-view .sec-kicker{color:var(--red-bright)}
+  .view.server-view h2,.view.server-view h3{color:var(--text)}
+  .view.server-view .s-card{background:var(--panel);border:1px solid rgba(255,60,60,.12)}
+  .view.server-view .s-card .s-val{color:var(--text)}
+  .view.server-view .s-card .s-label{color:var(--muted)}
+  .view.server-view .server-rules{background:var(--panel);border:1px solid rgba(255,60,60,.1);border-radius:16px}
+  .view.server-view .server-rules .r-num{color:var(--red)}
+  .view.server-view .server-rules li{color:var(--muted)}
+  .view.server-view .server-rules h3{color:var(--text)}
+  .view.server-view .s-news-item{background:var(--panel);border-left:3px solid var(--red);border:1px solid rgba(255,60,60,.1)}
+  .view.server-view .server-news-head span{color:var(--muted)}
   /* buttons inside server view -> grey/near-white */
-  .view.server-view .btn-solid{background:#e8e8e8;color:#0a0a0b;box-shadow:none}
-  .view.server-view .btn-solid:hover{background:#fff}
-  .view.server-view .btn-ghost{color:#e8e8e8;border-color:#4a4a4a;background:transparent}
-  .view.server-view .btn-ghost:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.06)}
-  .view.server-view .btn-submit{background:#e8e8e8;color:#0a0a0b;box-shadow:none}
-  .view.server-view .btn-submit:hover{background:#fff}
-  .view.server-view .btn-cancel{background:#151516;color:#ccc;border:1px solid #3a3a3a}
+  .view.server-view .btn-solid{background:var(--red);color:#fff;box-shadow:0 14px 34px -8px var(--glow)}
+  .view.server-view .btn-solid:hover{background:var(--red-bright)}
+  .view.server-view .btn-ghost{color:var(--text);border-color:var(--hair);background:rgba(255,255,255,.03)}
+  .view.server-view .btn-ghost:hover{border-color:var(--red);color:var(--red-bright);background:rgba(226,59,34,.07)}
+  .view.server-view .btn-submit{background:linear-gradient(135deg,var(--red),var(--red-dark));color:#fff;box-shadow:0 8px 24px -8px var(--glow)}
+  .view.server-view .btn-submit:hover{background:var(--red-bright)}
+  .view.server-view .btn-cancel{background:var(--bg2);color:var(--muted);border:1px solid var(--line)!important}
   /* form fields + selects grey */
-  .view.server-view input[type=text],.view.server-view textarea,.view.server-view select{background:#0f0f10;border-color:#3a3a3a;color:#f0f0f0}
-  .view.server-view input::placeholder,.view.server-view textarea::placeholder{color:#777}
+  .view.server-view input[type=text],.view.server-view textarea,.view.server-view select{background:var(--bg2);border:1px solid rgba(255,255,255,.08);color:var(--text)}
+  .view.server-view input::placeholder,.view.server-view textarea::placeholder{color:var(--muted)}
   /* complaint / admin cards grey */
-  .view.server-view .complaint-sec{background:#151516;border-color:rgba(255,255,255,.1)}
-  .view.server-view .complaint-sec h3{color:#fff}
-  .view.server-view .complaint-sub{color:#9a9a9a}
-  .view.server-view .admin-complaints h3{color:#fff}
-  .view.server-view .admin-complaints .c-item{background:#0f0f10;border-color:rgba(255,255,255,.1)}
-  .view.server-view .admin-complaints .c-who{color:#fff}
-  .view.server-view .admin-complaints .c-text{color:#e0e0e0}
-  .view.server-view .admin-complaints .c-on{color:#ccc}
-  .view.server-view .admin-complaints .c-date{color:#8a8a8a}
-  .view.server-view .c-reply{background:#0f0f10;border-left-color:#cccccc;color:#e0e0e0}
-  .view.server-view .c-status.st-open{background:rgba(255,255,255,.15);color:#fff}
-  .view.server-view .c-status.st-progress{background:rgba(255,255,255,.2);color:#fff}
+  .view.server-view .complaint-sec{background:var(--panel);border:1px solid rgba(255,60,60,.1)}
+  .view.server-view .complaint-sec h3{color:var(--text)}
+  .view.server-view .complaint-sub{color:var(--muted)}
+  .view.server-view .admin-complaints h3{color:var(--text)}
+  .view.server-view .admin-complaints .c-item{background:var(--bg2);border:1px solid rgba(255,60,60,.1)}
+  .view.server-view .admin-complaints .c-who{color:var(--text)}
+  .view.server-view .admin-complaints .c-text{color:var(--text)}
+  .view.server-view .admin-complaints .c-on{color:var(--muted)}
+  .view.server-view .admin-complaints .c-date{color:var(--muted)}
+  .view.server-view .c-reply{background:var(--bg);border-left:3px solid var(--red);color:var(--text)}
+  .view.server-view .c-status.st-open{background:rgba(255,60,60,.15);color:var(--red)}
+  .view.server-view .c-status.st-progress{background:rgba(255,122,26,.15);color:var(--ember)}
   .view.server-view .c-status.st-resolved{background:rgba(170,255,170,.15);color:#9ae09a}
-  .view.server-view .c-submit{background:#e8e8e8;color:#0a0a0b}
-  .view.server-view .c-submit:hover{background:#fff}
-  .view.server-view .admin-complaints .c-del{color:#999}
-  .view.server-view .admin-complaints .c-del:hover{color:#fff}
-  .view.server-view .my-ticket h3{color:#fff}
+  .view.server-view .c-submit{background:var(--red);border:none;color:#fff}
+  .view.server-view .c-submit:hover{background:var(--red-dark)}
+  .view.server-view .admin-complaints .c-del{color:var(--muted)}
+  .view.server-view .admin-complaints .c-del:hover{color:var(--red)}
+  .view.server-view .my-ticket h3{color:var(--text)}
   /* server news form status */
-  .view.server-view .form-status.ok{color:#9ae09a}
-  .view.server-view .form-status.err{color:#ff9a9a}
-  .view.server-view .s-card:hover{box-shadow:0 14px 34px -18px rgba(0,0,0,.6)}
+  .view.server-view .form-status.ok{color:#5fdb7a}
+  .view.server-view .form-status.err{color:var(--red)}
+  .view.server-view .s-card:hover{box-shadow:0 14px 34px -18px var(--glow)}
 
   /* ============ Магазин ============ */
   .shop-sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px;margin-top:34px}
@@ -1229,7 +1225,7 @@
   <div class="container foot">
     <div class="logo"><img src="logo.png" alt="" class="logo-img" style="width:30px;height:30px"><span style="color:var(--text)">YxS CLAN · Rust</span></div>
     <div>Войди. Добей. Забери.</div>
-    <span id="adminTrigger" title="" style="opacity:.25;cursor:pointer;font-size:.72rem;letter-spacing:.1em;user-select:none">v5.5 · админ</span>
+    <span id="adminTrigger" title="" style="opacity:.25;cursor:pointer;font-size:.72rem;letter-spacing:.1em;user-select:none">v5.6 · админ</span>
   </div>
 </footer>
 
