@@ -147,10 +147,11 @@
   /* hero как у R2: 700px, фон-баннер справа, тёмный градиент слева, текст снизу-слева */
   .clan-banner{position:relative;min-height:700px;display:flex;align-items:flex-end;overflow:hidden;margin:0;
     border:0;border-radius:0;background:#0b0d12}
-  .clan-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;
+  .clan-banner img,.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;
     object-position:70% 40%;transform:scale(1.03)}
-  .clan-banner::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(100deg,rgba(11,13,18,.94) 0%,rgba(11,13,18,.72) 38%,rgba(11,13,18,.12) 72%,rgba(11,13,18,.55) 100%)}
+  .hero-video{z-index:0}
+  .clan-banner::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+    background:linear-gradient(100deg,rgba(11,13,18,.96) 0%,rgba(11,13,18,.78) 40%,rgba(11,13,18,.22) 74%,rgba(11,13,18,.62) 100%)}
   .clan-banner::before{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;z-index:3;pointer-events:none;
     background:linear-gradient(to top,#0b0d12,rgba(0,0,0,0))}
   .clan-banner-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
@@ -854,7 +855,9 @@
 <section id="clan" class="clan-sec">
   <div class="container">
     <div class="clan-banner reveal">
-      <img src="banner.webp" alt="YxS">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="banner.webp">
+        <source src="https://cdn.pixabay.com/video/2023/10/22/185784-877101393_large.mp4" type="video/mp4">
+      </video>
       <div class="clan-banner-in">
         <div class="tag">Клан · Сервер · Ивенты</div>
         <h1>YxS<span style="color:var(--red)">·</span>Rust</h1>
@@ -866,12 +869,6 @@
       </div>
     </div>
 
-    <div class="server-info reveal">
-      <div class="s-card"><div class="s-label">Клан</div><div class="s-val">[YxS]</div></div>
-      <div class="s-card"><div class="s-label">Сервер</div><div class="s-val">Rust · 2x</div></div>
-      <div class="s-card"><div class="s-label">Discord</div><div class="s-val">discord.gg/yxs</div></div>
-      <div class="s-card"><div class="s-label">Набор</div><div class="s-val">16+ · 2000 ч</div></div>
-    </div>
 
     <div class="server-rules reveal">
       <h3>Почему YxS</h3>
@@ -1218,7 +1215,7 @@
   <div class="container foot">
     <div class="logo"><img src="logo.png" alt="" class="logo-img" style="width:30px;height:30px"><span style="color:var(--text)">YxS CLAN · Rust</span></div>
     <div>Войди. Добей. Забери.</div>
-    <span id="adminTrigger" title="" style="opacity:.25;cursor:pointer;font-size:.72rem;letter-spacing:.1em;user-select:none">v5.3 · админ</span>
+    <span id="adminTrigger" title="" style="opacity:.25;cursor:pointer;font-size:.72rem;letter-spacing:.1em;user-select:none">v5.4 · админ</span>
   </div>
 </footer>
 
