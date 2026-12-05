@@ -143,12 +143,26 @@
   .sec-head p{color:var(--muted);margin-top:14px;font-size:1.05rem}
 
   /* клан: та же сетка и плотность, что на странице сервера, но в красном */
-  .clan-sec{padding:40px 0}
-  .clan-banner{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,60,60,.16);margin-bottom:22px}
-  .clan-banner img{width:100%;height:min(44vh,420px);object-fit:cover;display:block;opacity:.95}
-  .clan-banner-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:14px;text-align:center;padding:24px;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.68))}
+  .clan-sec{padding:0}
+  /* hero как у R2: 700px, фон-баннер справа, тёмный градиент слева, текст снизу-слева */
+  .clan-banner{position:relative;min-height:700px;display:flex;align-items:flex-end;overflow:hidden;margin:0;
+    border:0;border-radius:0;background:#0b0d12}
+  .clan-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;
+    object-position:70% 40%;transform:scale(1.03)}
+  .clan-banner::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(100deg,rgba(11,13,18,.94) 0%,rgba(11,13,18,.72) 38%,rgba(11,13,18,.12) 72%,rgba(11,13,18,.55) 100%)}
+  .clan-banner::before{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;z-index:3;pointer-events:none;
+    background:linear-gradient(to top,#0b0d12,rgba(0,0,0,0))}
+  .clan-banner-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+    gap:0;text-align:left;padding:0 40px 96px;max-width:1140px;margin:0 auto;width:100%}
+  .clan-banner-in h1{font-family:var(--head);font-size:clamp(3rem,7vw,6.5rem);font-weight:700;line-height:.86;
+    text-transform:uppercase;letter-spacing:1px;color:#fff;margin:0}
   .clan-banner-in .hero-subtitle{margin-top:0}
+  .clan-banner-in .btn-row{margin-top:34px}
+  .clan-banner-in .hero-p{max-width:500px;color:#c3c8d2;font-size:19px;line-height:1.55;margin:22px 0 0}
+  .clan-sec .container{padding:0}
+  .clan-sec .server-info,.clan-sec .server-rules,.clan-sec .complaint-sec{max-width:1140px;margin-left:auto;margin-right:auto;padding-left:40px;padding-right:40px}
+  .clan-banner-in .hero-subtitle{font-family:var(--head);font-weight:600;letter-spacing:.32em;color:#c3c8d2;font-size:1rem}
   .clan-crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
   .clan-crit-note{color:var(--muted);font-size:.82rem;margin-top:6px}
   .clan-view .card,.clan-view .member{border-color:rgba(255,60,60,.12)}
@@ -848,10 +862,12 @@
     <div class="clan-banner reveal">
       <img src="banner.webp" alt="YxS">
       <div class="clan-banner-in">
-        <div class="tag"><span class="dot"></span>Clan · Rust</div>
-        <div class="hero-subtitle">Your x Sorrow</div>
-        <div class="btn-row" style="justify-content:center">
-          <a class="btn btn-solid" href="https://discord.gg/yxs">Discord — вступить</a>
+        <div class="tag">Клан · Сервер · Ивенты</div>
+        <h1>YxS<span style="color:var(--red)">·</span>Rust</h1>
+        <p class="hero-p">Мы — клан, семья, сообщество YxS со своим тренировочным сервером, рейдами и ивентами. Добро пожаловать в лучшее сообщество игры Rust.</p>
+        <div class="btn-row">
+          <a class="btn btn-solid" href="https://discord.gg/yxs">Вступить в клан →</a>
+          <a class="btn btn-ghost" href="#recruit">О клане</a>
         </div>
       </div>
     </div>
@@ -1208,7 +1224,7 @@
   <div class="container foot">
     <div class="logo"><img src="logo.png" alt="" class="logo-img" style="width:30px;height:30px"><span style="color:var(--text)">YxS CLAN · Rust</span></div>
     <div>Войди. Добей. Забери.</div>
-    <span id="adminTrigger" title="" style="opacity:.25;cursor:pointer;font-size:.72rem;letter-spacing:.1em;user-select:none">v5.0 · админ</span>
+    <span id="adminTrigger" title="" style="opacity:.25;cursor:pointer;font-size:.72rem;letter-spacing:.1em;user-select:none">v5.1 · админ</span>
   </div>
 </footer>
 
