@@ -147,9 +147,21 @@
   /* hero как у R2: 700px, фон-баннер справа, тёмный градиент слева, текст снизу-слева */
   .clan-banner{position:relative;min-height:700px;display:flex;align-items:flex-end;overflow:hidden;margin:0;
     border:0;border-radius:0;background:#0b0d12}
-  .clan-banner img,.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;
-    object-position:70% 40%;transform:scale(1.03)}
-  .hero-video{z-index:0}
+  .clan-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;
+    object-position:70% 40%}
+  /* кинематик-фон: медленный зум, дрейф, скан, блик */
+  .hero-cine{position:absolute;inset:-6%;z-index:0;overflow:hidden;background:#0b0d12}
+  .hero-cine .cine-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;
+    opacity:.95;animation:cineZoom 26s ease-in-out infinite alternate}
+  @keyframes cineZoom{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}
+  .hero-cine .cine-scan{position:absolute;inset:0;pointer-events:none;opacity:.25;mix-blend-mode:overlay;
+    background:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);
+    animation:cineScan 8s linear infinite}
+  @keyframes cineScan{0%{background-position:0 0}100%{background-position:0 120px}}
+  .hero-cine .cine-glow{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 62% 45%,rgba(226,59,34,.22),transparent 58%);
+    animation:cineGlow 7s ease-in-out infinite alternate}
+  @keyframes cineGlow{0%{opacity:.35;transform:scale(1)}100%{opacity:.9;transform:scale(1.06)}}
   .clan-banner::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
     background:linear-gradient(100deg,rgba(11,13,18,.96) 0%,rgba(11,13,18,.78) 40%,rgba(11,13,18,.22) 74%,rgba(11,13,18,.62) 100%)}
   .clan-banner::before{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;z-index:3;pointer-events:none;
@@ -855,9 +867,11 @@
 <section id="clan" class="clan-sec">
   <div class="container">
     <div class="clan-banner reveal">
-      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="banner.webp">
-        <source src="https://cdn.pixabay.com/video/2023/10/22/185784-877101393_large.mp4" type="video/mp4">
-      </video>
+      <div class="hero-cine" aria-hidden="true">
+        <img class="cine-img" src="banner.webp" alt="">
+        <div class="cine-scan"></div>
+        <div class="cine-glow"></div>
+      </div>
       <div class="clan-banner-in">
         <div class="tag">Клан · Сервер · Ивенты</div>
         <h1>YxS<span style="color:var(--red)">·</span>Rust</h1>
@@ -1215,7 +1229,7 @@
   <div class="container foot">
     <div class="logo"><img src="logo.png" alt="" class="logo-img" style="width:30px;height:30px"><span style="color:var(--text)">YxS CLAN · Rust</span></div>
     <div>Войди. Добей. Забери.</div>
-    <span id="adminTrigger" title="" style="opacity:.25;cursor:pointer;font-size:.72rem;letter-spacing:.1em;user-select:none">v5.4 · админ</span>
+    <span id="adminTrigger" title="" style="opacity:.25;cursor:pointer;font-size:.72rem;letter-spacing:.1em;user-select:none">v5.5 · админ</span>
   </div>
 </footer>
 
